@@ -1,0 +1,32 @@
+<h2>Exemplos de Diretivas</h2>
+
+<p [ngStyle]="estilosParagrafo">Este é um parágrafo</p>
+
+
+<!--Se if (?)aplicar estilo verde for verdadeiro aplicar estilo verde, se não else :
+utilizar classe botao vermelho*-->
+
+<button [ngClass]="aplicarEstiloVerde ? classeBotaoVerde : classBotaoVermelho" (click)="aplicarEstilos()">Trocar estilos</button>
+
+<!--Se campos visiveis for true exibir se for falso vai remover-->
+<label *ngIf="camposVisiveis" for="nome">Digite seu nome:</label>
+<input *ngIf="camposVisiveis" type="text" id="nome" [(ngModel)]="name">
+
+<label *ngIf="camposVisiveis" for="nomeMaiusculo">Digite seu nome (Maiúsculo):</label>
+<input *ngIf="camposVisiveis" type="text" id="nomeMaiusculo" [(ngModel)]="name" (ngModelChange)="alterarParaMaiusculo($event)">
+
+<h3>Lista de Clientes</h3>
+
+<!--Primeiro declarar um variável clientes of clientes ngFor, ou seja
+um for de clientes na lista de clientes, ou seja para cada cliente na
+lista de clientes é realizada a div. Declara uma variável i que vai receber o indice
+0,1,2,3 para exibir os numeros dos clientes, e depois tem a variavel impar
+que recebeu pdd que é do proprio angular, que quer dizer que está alternando sim ou não.
+Se impar for true vai aplicar a classe background cinza, criar a classe backgroud cinza-->
+<div *ngFor="let cliente of clientes; let i=index; let impar=odd;" [class.background-cinza]="impar">
+{{i+1}} {{cliente.nome}}
+</div>
+
+<button (click)="esconderCampos()">Esconde Campos</button>
+
+

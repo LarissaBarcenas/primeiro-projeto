@@ -1,0 +1,12 @@
+<h2>filho A</h2>
+
+<p *ngIf="texto">Esse texto veio do componente pai: {{texto}}</p>
+
+<p>
+    <label for="caixaFilha"></label>
+    <input type="text" id="caixaFilha" #caixaFilha>
+    <button (click)="enviar(caixaFilha.value)">Enviar para o pai</button>
+
+</p>
+
+
